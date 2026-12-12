@@ -23,6 +23,7 @@ These still reproduce on **14.1-73.66.nc** and have **no fixed build**:
 | `NS-2026-F3` | `/` in CN truncates the authenticated username | **UNPATCHED** | 6.8 | [advisory](advisories/ns-f3-cn-slash/README.md) |
 | `NS-2026-F6` | NUL in SAN UPN truncates the authenticated username | **UNPATCHED** | 6.8 | [advisory](advisories/ns-f6-san-nul/README.md) |
 | `NS-2026-N5` | `/` in OU injects an additional group | **UNPATCHED**; group split confirmed | 6.8 | [advisory](advisories/ns-n5-ou-slash/README.md) |
+| `NS-2026-N4` | TLS session-ticket resumption bypasses `clientCert Mandatory` | **UNPATCHED**; requires session tickets and a shared ticket key | 6.5 | [advisory](advisories/ns-n4-ticket-resume/README.md) |
 
 ## Vendor status
 

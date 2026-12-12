@@ -1,0 +1,114 @@
+# NS-2026-N4 — TLS session-ticket resumption bypasses `clientCert Mandatory`
+
+**Status:** **UNPATCHED** as of NetScaler **14.1-73.66.nc**; requires session tickets enabled on a shared ticket key  
+**Affected:** NetScaler ADC/Gateway SSL vservers with session tickets enabled and a shared
+`sessionTicketKeyData` (or the default profile), where one vserver allows clients without a certificate
+and another requires `clientCert Mandatory`  
+**Reported:** 2026-10-07  
+**Public:** 2026-12-12  
+**Severity:** 6.5 Medium — `AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N`  
+**CWE:** CWE-287, CWE-295  
+**CVE:** none assigned
+
+## Summary
+
+NetScaler scopes the TLS session-ticket key to the **SSL profile**, not to the vserver's client-auth
+policy. If two vservers share the same ticket key — either through the same default profile or through
+two profiles configured with identical `sessionTicketKeyData` — a ticket issued by a vserver **without**
+client authentication can be resumed on a vserver that requires `Client Cert Required: Mandatory`.
+
+The resumed TLS handshake does not send a `CertificateRequest` or a client certificate. The target
+vserver accepts the resumed session and the request reaches the backend.
+
+This is **not** a default-configuration issue: the default 73.66 profile has `Session Ticket: DISABLED`.
+It is a configuration-dependent mTLS bypass.
+
+## Preconditions
+
+- TLS session tickets are **ENABLED** on the SSL profile.
+- The issuing vserver and the target vserver share the **same ticket key**.
+- The issuing vserver allows a connection **without** a client certificate.
+- The target vserver has `Client Auth: ENABLED` and `Client Cert Required: Mandatory`.
+
+A single custom SSL profile normally carries one client-auth policy, so the practical case is:
+
+- the **default SSL profile** with per-vserver `clientAuth` differences, or
+- **two profiles with identical `sessionTicketKeyData`** and different client-auth settings.
+
+## PoC
+
+Lab layout:
+
+```text
+lenient   192.168.2.153:443   Client Auth: DISABLED    profile n4_lenient
+mandatory 192.168.2.174:443   Client Auth: MANDATORY   profile n4_mandatory
+```
+
+Create two profiles with the same ticket key:
+
+```text
+add ssl profile n4_lenient   -sessionTicket ENABLED -sessionTicketKeyRefresh DISABLED -tls13 DISABLED
+add ssl profile n4_mandatory -sessionTicket ENABLED -sessionTicketKeyRefresh DISABLED -tls13 DISABLED
+
+set ssl profile n4_mandatory -clientAuth ENABLED -clientCert Mandatory
+```
+
+Set the **same 64-byte** `sessionTicketKeyData` on both. The CLI prompts for the data:
+
+```text
+set ssl profile n4_lenient   -sessionTicketKeyData
+set ssl profile n4_mandatory -sessionTicketKeyData
+```
+
+Bind the profiles:
+
+```text
+set ssl vserver <lenient-vserver>   -sslProfile n4_lenient
+set ssl vserver <mandatory-vserver> -sslProfile n4_mandatory
+```
+
+Run the PoC from the repository root:
+
+```powershell
+.\poc\n4-ticket-resume.ps1 `
+  -LenientHost 192.168.2.153 `
+  -MandatoryHost 192.168.2.174
+```
+
+The script:
+
+1. opens a TLS 1.2 session to the lenient vserver and saves the ticket;
+2. reuses that ticket against the mandatory vserver **without a client certificate**;
+3. sends `GET /` and prints the result.
+
+## Expected result
+
+On the vulnerable shared-key configuration:
+
+```text
+Reused, SSLv3, Cipher is AES256-SHA
+Session-ID: A73B414C...
+HTTP/1.0 200 OK
+```
+
+On the fixed/expected behavior, the mandatory vserver should force a full handshake and reject the
+connection without a client certificate.
+
+## Scope
+
+- **Published SSL web vserver:** confirmed — the backend returned `HTTP/1.0 200 OK` with no client
+  certificate.
+- **Citrix Gateway VPN vserver:** TLS client-certificate enforcement was bypassed, but the application
+  still redirected to `/logon/LogonPoint/tmindex.html`; no authenticated Gateway session was created
+  in the lab test.
+- **Default 73.66:** session tickets are disabled, so the default configuration is not affected.
+- **HA:** HA does not automatically enable session tickets; the setting must be enabled administratively.
+
+## Remediation
+
+- Disable session tickets on vservers that require client certificates, or
+- use a **different ticket key per client-auth policy**, and
+- do not share a ticket key between vservers with different client-auth policies.
+
+The shared key itself is expected profile behavior; the missing re-validation of
+`clientCert Mandatory` on resumption is the security issue.
