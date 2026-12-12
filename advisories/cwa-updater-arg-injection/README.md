@@ -55,6 +55,7 @@ Other findings from the same assessment are not published as fixed:
 - `ctxapdriver.sys` hard-coded AES key / missing caller authorization — **still reproduces in 26.10.0.4**
 - `CWAUpdaterService` caller-authentication bypass — **still present**
 - `aoservice.exe` pipe DoS — not retested
+- `UpdaterService` pipe squatting — **fixed separately** in [CWA-2026-PS1](../cwa-pipe-squatting/README.md)
 
 ## PoC
 
