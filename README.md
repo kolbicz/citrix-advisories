@@ -3,10 +3,11 @@
 Short advisories and minimal PoCs for Citrix issues that have been **fixed**, plus the live retest/status
 matrix for the remaining findings. These are regression and verification references, not zero-days.
 
-**Current scope:** fixed NetScaler ADC and Citrix Workspace App findings.
+**Current scope:** fixed NetScaler ADC, Citrix Workspace App, and Citrix License Server findings.
 
 | ID | Finding | Fixed | Severity | PoC |
 |---|---|---|---|---|
+| `LS-2026-01` | License Server `?testmax` vendor-daemon DoS | 11.17.2.0 / 57100 | 7.5 | [advisory](advisories/license-server-testmax-dos/README.md) |
 | `NS-2026-N1` | SAN-UPN overflow → packet-engine crash | 14.1-73.66 | 7.5 (5.3 DoS) | [advisory](advisories/n1-san-upn-overflow/README.md) |
 | `NS-2026-N2` | One-byte username length → truncation | 14.1-73.66 | 6.8 | [advisory](advisories/n2-username-truncation/README.md) |
 | `NS-2026-P1` | `techsupport -description` argument injection | 14.1-73.66 | 5.4 | [advisory](advisories/p1-techsupport-injection/README.md) |
@@ -24,7 +25,8 @@ reporter or published finding-level details. But Citrix’s 73.66 bulletin inclu
 **CVE-2026-141111 / 141115 / 141121** categories that may cover N1/P1. Citrix has not confirmed the mapping;
 this repository does **not** claim that no CVE exists.
 
-Related: [Citrix License Server `?testmax` DoS](https://github.com/kolbicz/citrix-license-server-testmax-dos).
+The old `citrix-license-server-testmax-dos` repository is archived as a redirect landing page; the
+canonical License Server advisory is now in this repository.
 
 ## Layout
 
