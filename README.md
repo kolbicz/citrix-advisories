@@ -12,7 +12,6 @@ matrix for the remaining findings. These are regression and verification referen
 | `NS-2026-N2` | One-byte username length → truncation | 14.1-73.66 | 6.8 | [advisory](advisories/n2-username-truncation/README.md) |
 | `NS-2026-P1` | `techsupport -description` argument injection | 14.1-73.66 | 5.4 | [advisory](advisories/p1-techsupport-injection/README.md) |
 | `CWA-2026-UP1` | Workspace App updater plugin-ID argument injection | CWA 26.10.0.31 / updater 26.10.0.25 | 6.1 | [advisory](advisories/cwa-updater-arg-injection/README.md) |
-| `CWA-2026-PS1` | UpdaterService pipe squatting | CWA 26.10.0.31 / updater 26.10.0.25 | Low | [advisory](advisories/cwa-pipe-squatting/README.md) |
 
 ## Retest and vendor status
 
@@ -46,7 +45,6 @@ docs/           retest, CVSS matrix, vendor/CVE status
 - The CWA full PoC (`poc/cwa-updater-disable`) injects into a Citrix-signed process and sends `MessageType 12`;
   it also exercises the still-unfixed updater auth bypass. Use a disposable lab endpoint. A read-only
   `check_cwa_updater_fix.ps1` verifier is also provided.
-- `poc/cwa-pipe-squat.ps1` attempts one extra updater-pipe instance and closes it immediately.
 - The N1 sequence intentionally crashes a **vulnerable** packet engine. Do not run it against production.
 
 ## Safety

@@ -46,7 +46,6 @@ current build.
 | `CWA-2026-UP2` | injected Citrix-signed process still accepted; argument-injection path blocked | **STILL WORKS (auth bypass)** |
 | `CWA-2026-AO1` | `aoservice` / Secure Access service not installed on this host | **NOT RETESTED** |
 | `CWA-2026-UP1` | fixed updater returns `ExitCode 2147483647` | **FIXED** |
-| `CWA-2026-PS1` | 26.10 DACL denies a second pipe instance | **FIXED** |
 
 ## Configuration cleanup
 

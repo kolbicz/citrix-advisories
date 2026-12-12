@@ -13,7 +13,6 @@ numbers are not directly comparable.
 | `NS-2026-N2` | NetScaler | 1-byte username length / truncation | 14.1-73.66 | **6.8** `AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N` | No specific public CVE found |
 | `NS-2026-P1` | NetScaler | `techsupport -description` injection | 14.1-73.66 | **5.4** `AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N` | **May be CVE-2026-141121**; unconfirmed |
 | `CWA-2026-UP1` | Workspace App | updater plugin-ID argument injection | 26.10.0.25 | **6.1** `AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L` | No public CVE |
-| `CWA-2026-PS1` | Workspace App | updater pipe squatting | 26.10 DACL | **3.3** `AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N` | No public CVE |
 
 ## Confirmed unpatched — 2026-12-12
 
