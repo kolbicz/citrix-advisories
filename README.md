@@ -1,7 +1,7 @@
 # Citrix advisories
 
-Short advisories and minimal PoCs for Citrix issues that have been **fixed**. These are regression and
-verification references, not zero-days.
+Short advisories and minimal PoCs for Citrix issues that have been **fixed**, plus the live retest/status
+matrix for the remaining findings. These are regression and verification references, not zero-days.
 
 **Current scope:** fixed NetScaler ADC and Citrix Workspace App findings.
 
@@ -13,14 +13,26 @@ verification references, not zero-days.
 | `CWA-2026-UP1` | Workspace App updater plugin-ID argument injection | CWA 26.10.0.31 / updater 26.10.0.25 | 6.1 | [advisory](advisories/cwa-updater-arg-injection/README.md) |
 | `CWA-2026-PS1` | UpdaterService pipe squatting | CWA 26.10.0.31 / updater 26.10.0.25 | Low | [advisory](advisories/cwa-pipe-squatting/README.md) |
 
+## Retest and vendor status
+
+- [Retest — 2026-12-12](docs/REGRESSION-2026-12-12.md) — F3, F6, N5, 02/B, 02/E, F7, BC, P2 still reproduce.
+- [Findings matrix / CVSS 3.1](docs/FINDINGS-MATRIX.md) — every finding, rating, and retest status.
+- [Vendor / CVE status](docs/VENDOR-STATUS.md) — what is and is not supported by the public record.
+
+**CVE caveat:** no CVE has been **specifically mapped** to these reports, and Citrix has not credited the
+reporter or published finding-level details. But Citrix’s 73.66 bulletin includes broad
+**CVE-2026-141111 / 141115 / 141121** categories that may cover N1/P1. Citrix has not confirmed the mapping;
+this repository does **not** claim that no CVE exists.
+
 Related: [Citrix License Server `?testmax` DoS](https://github.com/kolbicz/citrix-license-server-testmax-dos).
 
 ## Layout
 
 ```text
-advisories/     one README per finding
+advisories/     one README per fixed finding
 certs/          lab-only client certs for N1/N2
-poc/            cert-auth, techsupport, and CWA updater fix checks
+poc/            cert-auth, techsupport, and CWA PoCs
+docs/           retest, CVSS matrix, vendor/CVE status
 ```
 
 ## PoC notes

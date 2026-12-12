@@ -12,4 +12,6 @@
 - Added `CWA-2026-PS1` UpdaterService pipe squatting (fixed 26.10 DACL) with a minimal second-instance test.
 - Added the actual `poc/cwa-updater-disable` injector + `MessageType 12` PoC. It exercises the
   still-unfixed updater auth bypass; use only on a disposable lab endpoint.
+- Added 2026-12-12 retest, CVSS 3.1 findings matrix, and precise vendor/CVE status. N1/P1 may fall under
+  Citrix's broad 73.66 CVEs; no specific mapping, credit, or finding-level documentation was found.
 - Added minimal cert-auth and NITRO PoCs plus lab certs.
