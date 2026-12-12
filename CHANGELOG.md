@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1 — 2026-12-12
+
+- Added unpatched NetScaler advisories:
+  - `NS-2026-F3` `/` in CN truncates username
+  - `NS-2026-F6` NUL in SAN UPN truncates username
+  - `NS-2026-N5` `/` in OU injects a group
+- Added the matching F3/F6/N5 lab certificates and linked the cert-auth PoC.
+- Removed the Low-rated `CWA-2026-PS1` pipe-squatting advisory from the public repo.
+
 ## 1.0.0 — 2026-12-11
 
 - Initial umbrella repository.

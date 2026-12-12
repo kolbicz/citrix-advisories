@@ -1,9 +1,10 @@
 # Citrix advisories
 
-Short advisories and minimal PoCs for Citrix issues that have been **fixed**, plus the live retest/status
-matrix for the remaining findings. These are regression and verification references, not zero-days.
+Short advisories and minimal PoCs for Citrix issues that are **fixed** or **confirmed unpatched**, plus the
+live retest/status matrix. These are regression and verification references.
 
-**Current scope:** fixed NetScaler ADC, Citrix Workspace App, and Citrix License Server findings.
+**Current scope:** fixed and unpatched NetScaler ADC, Citrix Workspace App, and Citrix License Server
+findings.
 
 | ID | Finding | Fixed | Severity | PoC |
 |---|---|---|---|---|
@@ -12,6 +13,16 @@ matrix for the remaining findings. These are regression and verification referen
 | `NS-2026-N2` | One-byte username length → truncation | 14.1-73.66 | 6.8 | [advisory](advisories/n2-username-truncation/README.md) |
 | `NS-2026-P1` | `techsupport -description` argument injection | 14.1-73.66 | 5.4 | [advisory](advisories/p1-techsupport-injection/README.md) |
 | `CWA-2026-UP1` | Workspace App updater plugin-ID argument injection | CWA 26.10.0.31 / updater 26.10.0.25 | 6.1 | [advisory](advisories/cwa-updater-arg-injection/README.md) |
+
+## Unpatched advisories
+
+These still reproduce on **14.1-73.66.nc** and have **no fixed build**:
+
+| ID | Finding | Status | Severity | PoC |
+|---|---|---|---|---|
+| `NS-2026-F3` | `/` in CN truncates the authenticated username | **UNPATCHED** | 6.8 | [advisory](advisories/ns-f3-cn-slash/README.md) |
+| `NS-2026-F6` | NUL in SAN UPN truncates the authenticated username | **UNPATCHED** | 6.8 | [advisory](advisories/ns-f6-san-nul/README.md) |
+| `NS-2026-N5` | `/` in OU injects an additional group | **UNPATCHED**; group split confirmed | 6.8 | [advisory](advisories/ns-n5-ou-slash/README.md) |
 
 ## Retest and vendor status
 
@@ -30,16 +41,16 @@ canonical License Server advisory is now in this repository.
 ## Layout
 
 ```text
-advisories/     one README per fixed finding
-certs/          lab-only client certs for N1/N2
+advisories/     one README per finding
+certs/          lab-only client certs for N1/N2/F3/F6/N5
 poc/            cert-auth, techsupport, and CWA PoCs
 docs/           retest, CVSS matrix, vendor/CVE status
 ```
 
 ## PoC notes
 
-- The certificate PoCs require a cert-auth vserver with
-  `certAction -userNameField SubjectAltName:PrincipalName`, `clientCert Mandatory`, and `certs/ca.crt` bound.
+- The certificate PoCs require a cert-auth vserver with `clientCert Mandatory` and `certs/ca.crt` bound.
+  N1/N2/F6 use `certAction -userNameField SubjectAltName:PrincipalName`; F3/N5 use `Subject:CN`.
 - `certs/` contains **lab-only** client certificates and private keys. They are not production credentials.
 - The P1 PoC sends a NITRO techsupport request; it requires an authorized management account.
 - The CWA full PoC (`poc/cwa-updater-disable`) injects into a Citrix-signed process and sends `MessageType 12`;
