@@ -41,34 +41,50 @@ signature of the connecting process, not the code running in it. An injected Cit
 still accepted (`MessageType 11` returns `ExitCode 0`); only the specific argument-injection path is
 blocked.
 
-For that reason this repository does **not** publish a working injection PoC. The minimal verifier checks
-whether the fixed `UpdaterService.dll` version/hash and validation string are present.
+A working PoC is included at
+[`poc/cwa-updater-disable`](../../poc/cwa-updater-disable/). It starts a Citrix-signed `PrefPanel.exe`,
+injects `pipeclient.dll`, and sends `MessageType 12` with
+`/autoupdatecheck=disabled`. **Running it also exercises the unfixed auth bypass (`CWA-2026-UP2`).**
+Use a disposable lab endpoint.
 
-Other findings from the same assessment are not published:
+A read-only verifier is also available for environments where the injector is not appropriate:
+[`poc/check_cwa_updater_fix.ps1`](../../poc/check_cwa_updater_fix.ps1).
+
+Other findings from the same assessment are not published as fixed:
 
 - `ctxapdriver.sys` hard-coded AES key / missing caller authorization — **still reproduces in 26.10.0.4**
 - `CWAUpdaterService` caller-authentication bypass — **still present**
 - `aoservice.exe` pipe DoS — not retested
 
-## Fix verifier
+## PoC
 
-Run as a normal user on the endpoint:
+Build the DLL:
+
+```cmd
+cd poc\cwa-updater-disable
+build.cmd
+```
+
+Run the actual disable test (authorized lab only):
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass `
+  -File .\poc\cwa-updater-disable\inject.ps1 -Acknowledge
+```
+
+Expected vulnerable result: `ExitCode 0`, `Enable=false`, `Banned=true`.  
+Expected fixed result: `ExitCode 2147483647`, no registry values.
+
+See the [PoC README](../../poc/cwa-updater-disable/README.md) for cleanup and the auth-bypass warning.
+
+## Read-only fix verifier
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\poc\check_cwa_updater_fix.ps1
 ```
 
-Expected fixed output includes:
-
-```text
-UpdaterService.dll version: 26.10.0.25
-SHA256: 07AAA1AF14B4152D1CEDF9E9B42F5D872566F501666A0CE40F4E0F5B647C2FC1
-Validation string: present
-Result: fixed for the plugin-ID argument injection
-```
-
-The verifier is read-only; it does not connect to the pipe or change registry values.
+The verifier does not connect to the pipe or change registry values.
 
 ## Timeline
 

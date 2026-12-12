@@ -5,6 +5,7 @@ verification, not production use.
 
 - N1 intentionally crashes a vulnerable packet engine.
 - P1 sends a management-plane argument-injection payload.
+- The CWA updater PoC injects into a Citrix-signed process and disables machine-wide auto-updates.
 - The private keys and certificates under `certs/` are lab-only material, not production credentials.
 
 Do not run these against systems you do not own or have explicit written permission to test.

@@ -28,7 +28,9 @@ poc/            cert-auth, techsupport, and CWA updater fix checks
   `certAction -userNameField SubjectAltName:PrincipalName`, `clientCert Mandatory`, and `certs/ca.crt` bound.
 - `certs/` contains **lab-only** client certificates and private keys. They are not production credentials.
 - The P1 PoC sends a NITRO techsupport request; it requires an authorized management account.
-- The CWA updater script is a read-only fix verifier; it does not connect to the pipe or modify the registry.
+- The CWA full PoC (`poc/cwa-updater-disable`) injects into a Citrix-signed process and sends `MessageType 12`;
+  it also exercises the still-unfixed updater auth bypass. Use a disposable lab endpoint. A read-only
+  `check_cwa_updater_fix.ps1` verifier is also provided.
 - The N1 sequence intentionally crashes a **vulnerable** packet engine. Do not run it against production.
 
 ## Safety
