@@ -1,7 +1,7 @@
 # Citrix advisories
 
-Short advisories and minimal PoCs for Citrix issues that are **fixed** or **confirmed unpatched**, plus the
-live retest/status matrix. These are regression and verification references.
+Short advisories and minimal PoCs for Citrix issues that are **fixed** or **confirmed unpatched**.
+These are regression and verification references.
 
 **Current scope:** fixed and unpatched NetScaler ADC, Citrix Workspace App, and Citrix License Server
 findings.
@@ -24,10 +24,8 @@ These still reproduce on **14.1-73.66.nc** and have **no fixed build**:
 | `NS-2026-F6` | NUL in SAN UPN truncates the authenticated username | **UNPATCHED** | 6.8 | [advisory](advisories/ns-f6-san-nul/README.md) |
 | `NS-2026-N5` | `/` in OU injects an additional group | **UNPATCHED**; group split confirmed | 6.8 | [advisory](advisories/ns-n5-ou-slash/README.md) |
 
-## Retest and vendor status
+## Vendor status
 
-- [Retest — 2026-12-12](docs/REGRESSION-2026-12-12.md) — F3, F6, N5, 02/B, 02/E, F7, BC, P2 still reproduce.
-- [Findings matrix / CVSS 3.1](docs/FINDINGS-MATRIX.md) — every finding, rating, and retest status.
 - [Vendor / CVE status](docs/VENDOR-STATUS.md) — what is and is not supported by the public record.
 
 **CVE caveat:** no CVE has been **specifically mapped** to these reports, and Citrix has not credited the
@@ -44,7 +42,7 @@ canonical License Server advisory is now in this repository.
 advisories/     one README per finding
 certs/          lab-only client certs for N1/N2/F3/F6/N5
 poc/            cert-auth, techsupport, and CWA PoCs
-docs/           retest, CVSS matrix, vendor/CVE status
+docs/           vendor/CVE status
 ```
 
 ## PoC notes

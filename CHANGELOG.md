@@ -20,7 +20,7 @@
   plus a read-only fix verifier. Unfixed Workspace App findings are not published.
 - Added the actual `poc/cwa-updater-disable` injector + `MessageType 12` PoC. It exercises the
   still-unfixed updater auth bypass; use only on a disposable lab endpoint.
-- Added 2026-12-12 retest, CVSS 3.1 findings matrix, and precise vendor/CVE status. N1/P1 may fall under
+- Added precise vendor/CVE status. N1/P1 may fall under
   Citrix's broad 73.66 CVEs; no specific mapping, credit, or finding-level documentation was found.
 - Moved the Citrix License Server `?testmax` advisory, docs, and PoC into
   `advisories/license-server-testmax-dos/`. The old repository is archived as a redirect landing page.
