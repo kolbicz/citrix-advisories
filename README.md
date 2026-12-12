@@ -3,13 +3,14 @@
 Short advisories and minimal PoCs for Citrix issues that have been **fixed**. These are regression and
 verification references, not zero-days.
 
-**Current scope:** NetScaler ADC findings fixed in **14.1-73.66.nc** (2026-12-09).
+**Current scope:** fixed NetScaler ADC and Citrix Workspace App findings.
 
 | ID | Finding | Fixed | Severity | PoC |
 |---|---|---|---|---|
 | `NS-2026-N1` | SAN-UPN overflow → packet-engine crash | 14.1-73.66 | 7.5 (5.3 DoS) | [advisory](advisories/n1-san-upn-overflow/README.md) |
 | `NS-2026-N2` | One-byte username length → truncation | 14.1-73.66 | 6.8 | [advisory](advisories/n2-username-truncation/README.md) |
 | `NS-2026-P1` | `techsupport -description` argument injection | 14.1-73.66 | 5.4 | [advisory](advisories/p1-techsupport-injection/README.md) |
+| `CWA-2026-UP1` | Workspace App updater plugin-ID argument injection | CWA 26.10.0.31 / updater 26.10.0.25 | 6.1 | [advisory](advisories/cwa-updater-arg-injection/README.md) |
 
 Related: [Citrix License Server `?testmax` DoS](https://github.com/kolbicz/citrix-license-server-testmax-dos).
 
@@ -18,7 +19,7 @@ Related: [Citrix License Server `?testmax` DoS](https://github.com/kolbicz/citri
 ```text
 advisories/     one README per finding
 certs/          lab-only client certs for N1/N2
-poc/            minimal cert-auth and techsupport checks
+poc/            cert-auth, techsupport, and CWA updater fix checks
 ```
 
 ## PoC notes
@@ -27,6 +28,7 @@ poc/            minimal cert-auth and techsupport checks
   `certAction -userNameField SubjectAltName:PrincipalName`, `clientCert Mandatory`, and `certs/ca.crt` bound.
 - `certs/` contains **lab-only** client certificates and private keys. They are not production credentials.
 - The P1 PoC sends a NITRO techsupport request; it requires an authorized management account.
+- The CWA updater script is a read-only fix verifier; it does not connect to the pipe or modify the registry.
 - The N1 sequence intentionally crashes a **vulnerable** packet engine. Do not run it against production.
 
 ## Safety
