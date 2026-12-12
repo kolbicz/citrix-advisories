@@ -1,0 +1,29 @@
+# Logs and captures
+*.log
+*.pcap
+*.pcapng
+*.etl
+
+# Local outputs / archives
+output/
+captures/
+tmp/
+*.zip
+*.7z
+*.tar.gz
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Build products
+bin/
+obj/
+*.exe
+*.dll
+__pycache__/
+*.pyc
