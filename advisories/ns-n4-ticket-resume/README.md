@@ -94,6 +94,32 @@ HTTP/1.0 200 OK
 On the fixed/expected behavior, the mandatory vserver should force a full handshake and reject the
 connection without a client certificate.
 
+## Retest — 2026-12-13
+
+NetScaler **14.1-73.66.nc**, two profiles with identical `sessionTicketKeyData`:
+
+- lenient `192.168.2.153:443` — `sessionTicket ENABLED`, client auth disabled
+- mandatory `192.168.2.174:443` — `sessionTicket ENABLED`, `clientCert Mandatory`
+
+The PoC reported:
+
+```text
+reused=True http200=True
+HTTP/1.0 200 OK
+```
+
+No client certificate was supplied. The same ticket was also accepted by the Gateway vserver
+`certlab_gw` at the TLS layer (`Reused`), but its HTTP response was a `302` to the logon page, so no
+authenticated Gateway session was created.
+
+The default `ns_default_ssl_profile_frontend` still has:
+
+```text
+Session Ticket: DISABLED
+```
+
+so this remains configuration-dependent.
+
 ## Scope
 
 - **Published SSL web vserver:** confirmed — the backend returned `HTTP/1.0 200 OK` with no client
