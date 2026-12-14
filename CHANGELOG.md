@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.2 — 2026-12-13
+
+- Removed the downgraded `NS-2026-F2` anonymous-fail-open advisory from the public repo.
+- Added medium unpatched client-certificate advisories:
+  - `NS-2026-F7` X.509 name constraints not enforced
+  - `NS-2026-BC` missing `basicConstraints` intermediate accepted
+  - `NS-2026-F4` DTLS certless association despite Mandatory client cert
+  - `NS-2026-F5` unknown critical X.509 extension accepted
+  - `NS-2026-EM1` `Subject:Email` maps valid certs to `Anonymous`
+  - `NS-2026-LD1` long-DN identity/group extraction changes by field order
+- Added the F7/BC/EM1/LD1/F5 PoC scripts.
+
 ## 1.0.1 — 2026-12-12
 
 - Added unpatched NetScaler advisories:
@@ -7,7 +19,6 @@
   - `NS-2026-F6` NUL in SAN UPN truncates username
   - `NS-2026-N5` `/` in OU injects a group
   - `NS-2026-N4` shared session-ticket key bypasses `clientCert Mandatory`
-  - `NS-2026-F2` certificate username-extraction failure binds `anonymous`
 - Added the matching F3/F6/N5 lab certificates and linked the cert-auth PoC.
 - Removed the Low-rated `CWA-2026-PS1` pipe-squatting advisory from the public repo.
 

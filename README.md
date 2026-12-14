@@ -20,11 +20,16 @@ These still reproduce on **14.1-73.66.nc** and have **no fixed build**:
 
 | ID | Finding | Status | Severity | PoC |
 |---|---|---|---|---|
-| `NS-2026-F3` | `/` in CN truncates the authenticated username | **UNPATCHED** | 6.8 | [advisory](advisories/ns-f3-cn-slash/README.md) |
-| `NS-2026-F6` | NUL in SAN UPN truncates the authenticated username | **UNPATCHED** | 6.8 | [advisory](advisories/ns-f6-san-nul/README.md) |
-| `NS-2026-N5` | `/` in OU injects an additional group | **UNPATCHED**; group split confirmed | 6.8 | [advisory](advisories/ns-n5-ou-slash/README.md) |
 | `NS-2026-N4` | TLS session-ticket resumption bypasses `clientCert Mandatory` | **UNPATCHED**; requires session tickets and a shared ticket key | 7.4 | [advisory](advisories/ns-n4-ticket-resume/README.md) |
-| `NS-2026-F2` | Certificate username-extraction failure binds `anonymous` | **UNPATCHED**; confirmed on 73.66 | 4.3 | [advisory](advisories/ns-f2-anonymous-failopen/README.md) |
+| `NS-2026-F3` | `/` in CN truncates the authenticated username | **UNPATCHED**; root/admin binding confirmed | 6.8 | [advisory](advisories/ns-f3-cn-slash/README.md) |
+| `NS-2026-F6` | NUL in SAN UPN truncates the authenticated username | **UNPATCHED**; root binding confirmed | 6.8 | [advisory](advisories/ns-f6-san-nul/README.md) |
+| `NS-2026-N5` | `/` in OU injects an additional group | **UNPATCHED**; group split and policy effect confirmed | 6.8 | [advisory](advisories/ns-n5-ou-slash/README.md) |
+| `NS-2026-F7` | X.509 name constraints not enforced | **UNPATCHED**; constrained-PKI leaves accepted | 6.8 | [advisory](advisories/ns-f7-name-constraints/README.md) |
+| `NS-2026-BC` | Missing `basicConstraints` intermediate accepted | **UNPATCHED**; leaf signed as `root` accepted | 6.8 | [advisory](advisories/ns-bc-missing-basicconstraints/README.md) |
+| `NS-2026-F4` | DTLS accepts a certless association despite Mandatory client cert | **UNPATCHED**; policy bypass, no protected access claimed | 5.3 | [advisory](advisories/ns-f4-dtls-certless/README.md) |
+| `NS-2026-F5` | Unknown critical X.509 extension accepted | **UNPATCHED**; CA-signed cert accepted | 4.3 | [advisory](advisories/ns-f5-critical-extension/README.md) |
+| `NS-2026-EM1` | `Subject:Email` maps valid certs to `Anonymous` | **UNPATCHED**; mapping misbehavior | 4.3 | [advisory](advisories/ns-em1-subject-email/README.md) |
+| `NS-2026-LD1` | Long Subject DN changes identity/group extraction | **UNPATCHED**; order-dependent edge behavior | 4.3 | [advisory](advisories/ns-ld1-long-dn/README.md) |
 
 ## Vendor status
 
