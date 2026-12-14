@@ -1,7 +1,16 @@
 # NS-2026-N5 — `/` in an OU injects an additional group
 
-**Status:** **UNPATCHED** — group extraction confirmed on NetScaler **14.1-73.66.nc** (2026-12-12);
-authorization-policy effect not retested in the latest pass  
+> **Impact:** A CA-signed certificate with OU `eng/OU=Domain Admins` is extracted as two groups:
+> **`eng`** and **`Domain Admins`**. A policy granting the injected group can return a protected
+> resource.
+>
+> **Requirements:** `certAction -groupNameField Subject:OU`; a CA/RA that will issue a slash-bearing
+> OU; an authorization policy keyed on the injected group.
+>
+> **Confirmed:** 73.66 logs `Extracted_groups "eng,Domain Admins"`; the audit policy returned the
+> protected marker. **6.8** as a general score; **8.1** only if arbitrary CA issuance is assumed.
+
+**Status:** **UNPATCHED** — group extraction and authorization-policy effect confirmed on NetScaler **14.1-73.66.nc** (2026-12-13)
 **Affected:** NetScaler ADC/Gateway client-certificate authentication with  
 `certAction -groupNameField Subject:OU`  
 **Reported:** 2026-10-07  

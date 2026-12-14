@@ -1,5 +1,15 @@
 # NS-2026-N4 — TLS session-ticket resumption bypasses `clientCert Mandatory`
 
+> **Impact:** A certless TLS session ticket obtained from a lenient vserver can be resumed on a
+> **`clientCert Mandatory`** vserver. Against a published SSL web vserver, the backend returned
+> **HTTP 200** without a client certificate. Against Citrix Gateway, the TLS client-cert step was
+> skipped but AAA still redirected to logon.
+>
+> **Requirements:** `sessionTicket ENABLED` and a **shared ticket key** between the lenient and
+> mandatory vservers. The default 73.66 profile has session tickets **DISABLED**.
+>
+> **Confirmed:** cross-profile and pre-hardening single-profile tickets reached the backend; **7.4**.
+
 **Status:** **UNPATCHED** as of NetScaler **14.1-73.66.nc**; requires session tickets enabled on a shared ticket key  
 **Affected:** NetScaler ADC/Gateway SSL vservers with session tickets enabled and a shared
 `sessionTicketKeyData` (or the default profile), where one vserver allows clients without a certificate

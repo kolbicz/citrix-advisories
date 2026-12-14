@@ -1,5 +1,14 @@
 # NS-2026-F3 — `/` in CN truncates the authenticated username
 
+> **Impact:** A CA-signed certificate with `CN=root/...` is bound as **`root`**, and `CN=admin/...`
+> is bound as **`admin`**. A policy granting the truncated identity can return a protected resource.
+>
+> **Requirements:** `certAction -userNameField Subject:CN`; a CA/RA that will issue a slash-bearing
+> CN. No target account or password is required.
+>
+> **Confirmed:** 73.66 binds `root`/`admin`; the audit policy returned the protected marker for the
+> slash certificate. **6.8** as a general score; **8.1** only if the CA trivially issues arbitrary CNs.
+
 **Status:** **UNPATCHED** — confirmed on NetScaler **14.1-73.66.nc** (2026-12-12)  
 **Affected:** NetScaler ADC/Gateway client-certificate authentication with  
 `certAction -userNameField Subject:CN`  

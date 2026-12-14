@@ -1,5 +1,14 @@
 # NS-2026-F2 — Certificate username-extraction failure fails open to `anonymous`
 
+> **Impact:** A CA-signed certificate with no usable CN/SAN does not fail authentication; the
+> session is bound to **`Anonymous`**. Impact depends on whether `anonymous` is authorized.
+>
+> **Requirements:** client-certificate authentication with a username extraction mode; a CA-signed
+> certificate whose username cannot be extracted. No target credential is required.
+>
+> **Confirmed:** 73.66 logs “failing safe to anonymous” and binds `Anonymous`. Rated **4.3** because
+> no privileged access for `Anonymous` was demonstrated.
+
 **Status:** **UNPATCHED** — confirmed on NetScaler **14.1-73.66.nc** (2026-12-13)  
 **Affected:** Certificate authentication with `certAction -userNameField Subject:CN` or
 `SubjectAltName:PrincipalName`, where the client certificate has no extractable username  

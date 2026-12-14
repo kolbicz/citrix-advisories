@@ -1,5 +1,14 @@
 # NS-2026-F6 — NUL byte in SAN UPN truncates the authenticated username
 
+> **Impact:** A CA-signed certificate with SAN UPN `root\0@lab.example` is bound as **`root`**.
+> If root is authorized, the certificate authenticates as root without a target credential.
+>
+> **Requirements:** `certAction -userNameField SubjectAltName:PrincipalName`; a CA/RA that will
+> issue a NUL-bearing SAN UPN.
+>
+> **Confirmed:** 73.66 binds `root`. **6.8** as a general score; **8.1** only if the CA trivially
+> issues arbitrary SAN values.
+
 **Status:** **UNPATCHED** — confirmed on NetScaler **14.1-73.66.nc** (2026-12-12)  
 **Affected:** NetScaler ADC/Gateway client-certificate authentication with  
 `certAction -userNameField SubjectAltName:PrincipalName`  
