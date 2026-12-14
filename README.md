@@ -11,7 +11,6 @@ findings.
 | `LS-2026-01` | License Server `?testmax` vendor-daemon DoS | 11.17.2.0 / 57100 | 7.5 | [advisory](advisories/license-server-testmax-dos/README.md) |
 | `NS-2026-N1` | SAN-UPN overflow → packet-engine crash | 14.1-73.66 | 7.5 (5.3 DoS) | [advisory](advisories/n1-san-upn-overflow/README.md) |
 | `NS-2026-N2` | One-byte username length → truncation | 14.1-73.66 | 6.8 | [advisory](advisories/n2-username-truncation/README.md) |
-| `NS-2026-P1` | `techsupport -description` argument injection | 14.1-73.66 | 5.4 | [advisory](advisories/p1-techsupport-injection/README.md) |
 | `CWA-2026-UP1` | Workspace App updater plugin-ID argument injection | CWA 26.10.0.31 / updater 26.10.0.25 | 6.1 | [advisory](advisories/cwa-updater-arg-injection/README.md) |
 
 ## Unpatched advisories
@@ -26,10 +25,6 @@ These still reproduce on **14.1-73.66.nc** and have **no fixed build**:
 | `NS-2026-N5` | `/` in OU injects an additional group | **UNPATCHED**; group split and policy effect confirmed | 6.8 | [advisory](advisories/ns-n5-ou-slash/README.md) |
 | `NS-2026-F7` | X.509 name constraints not enforced | **UNPATCHED**; constrained-PKI leaves accepted | 6.8 | [advisory](advisories/ns-f7-name-constraints/README.md) |
 | `NS-2026-BC` | Missing `basicConstraints` intermediate accepted | **UNPATCHED**; leaf signed as `root` accepted | 6.8 | [advisory](advisories/ns-bc-missing-basicconstraints/README.md) |
-| `NS-2026-F4` | DTLS accepts a certless association despite Mandatory client cert | **UNPATCHED**; policy bypass, no protected access claimed | 5.3 | [advisory](advisories/ns-f4-dtls-certless/README.md) |
-| `NS-2026-F5` | Unknown critical X.509 extension accepted | **UNPATCHED**; CA-signed cert accepted | 4.3 | [advisory](advisories/ns-f5-critical-extension/README.md) |
-| `NS-2026-EM1` | `Subject:Email` maps valid certs to `Anonymous` | **UNPATCHED**; mapping misbehavior | 4.3 | [advisory](advisories/ns-em1-subject-email/README.md) |
-| `NS-2026-LD1` | Long Subject DN changes identity/group extraction | **UNPATCHED**; order-dependent edge behavior | 4.3 | [advisory](advisories/ns-ld1-long-dn/README.md) |
 
 ## Vendor status
 

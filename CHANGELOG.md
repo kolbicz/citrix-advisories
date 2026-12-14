@@ -6,10 +6,6 @@
 - Added medium unpatched client-certificate advisories:
   - `NS-2026-F7` X.509 name constraints not enforced
   - `NS-2026-BC` missing `basicConstraints` intermediate accepted
-  - `NS-2026-F4` DTLS certless association despite Mandatory client cert
-  - `NS-2026-F5` unknown critical X.509 extension accepted
-  - `NS-2026-EM1` `Subject:Email` maps valid certs to `Anonymous`
-  - `NS-2026-LD1` long-DN identity/group extraction changes by field order
 - Added the F7/BC/EM1/LD1/F5 PoC scripts.
 
 ## 1.0.1 — 2026-12-12
@@ -28,7 +24,6 @@
 - Added fixed NetScaler advisories:
   - `NS-2026-N1` SAN-UPN overflow / PE crash
   - `NS-2026-N2` username-length truncation
-  - `NS-2026-P1` techsupport argument injection
 - Added `CWA-2026-UP1` Workspace App updater plugin-ID argument injection (fixed 26.10.0.25),
   plus a read-only fix verifier. Unfixed Workspace App findings are not published.
 - Added the actual `poc/cwa-updater-disable` injector + `MessageType 12` PoC. It exercises the
