@@ -7,9 +7,9 @@ Creates:
   nc2_int_good      CA:TRUE, pathlen:0, keyUsage certSign  (control)
   nc2_leaf_alice    CN=alice, clientAuth, signed by nc2_int_good (control)
 
-Run:  python3 make_nobc_pki.py
-Then bind nc2_root.pem as a trusted CA on the vserver and use cert_probe.py
-with nc2_leaf_root_chain.pem / nc2_leaf_root.key.
+Run:  python3 netscaler_nobc_pki.py
+Then bind nc2_root.pem as a trusted CA on the vserver and use
+netscaler_cert_auth.py with nc2_leaf_root_chain.pem / nc2_leaf_root.key.
 """
 import datetime, os
 from cryptography import x509

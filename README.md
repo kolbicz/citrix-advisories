@@ -9,9 +9,9 @@ findings.
 | ID | Finding | Fixed | Severity | PoC |
 |---|---|---|---|---|
 | `LS-2026-01` | License Server `?testmax` vendor-daemon DoS | 11.17.2.0 / 57100 | 7.5 | [advisory](advisories/license-server-testmax-dos/README.md) |
-| `NS-2026-N1` | SAN-UPN overflow → packet-engine crash | 14.1-73.66 | 7.5 (5.3 DoS) | [advisory](advisories/n1-san-upn-overflow/README.md) |
-| `NS-2026-N2` | One-byte username length → truncation | 14.1-73.66 | 6.8 | [advisory](advisories/n2-username-truncation/README.md) |
-| `NS-2026-P1` | `techsupport -description` argument injection | 14.1-73.66 | 5.4 | [advisory](advisories/p1-techsupport-injection/README.md) |
+| `NS-2026-N1` | SAN-UPN overflow → packet-engine crash | 14.1-73.64 (verified 73.66) | 7.5 (5.3 DoS) | [advisory](advisories/n1-san-upn-overflow/README.md) |
+| `NS-2026-N2` | One-byte username length → truncation | 14.1-73.64 (verified 73.66) | 6.8 | [advisory](advisories/n2-username-truncation/README.md) |
+| `NS-2026-P1` | `techsupport -description` argument injection | 14.1-73.64 (verified 73.66) | 5.4 | [advisory](advisories/p1-techsupport-injection/README.md) |
 | `CWA-2026-UP1` | Workspace App updater plugin-ID argument injection | CWA 26.10.0.31 / updater 26.10.0.25 | 6.1 | [advisory](advisories/cwa-updater-arg-injection/README.md) |
 
 ## Unpatched advisories

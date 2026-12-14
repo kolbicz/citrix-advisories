@@ -1,32 +1,34 @@
 # NS-2026-N5 — `/` in an OU injects an additional group
 
-> **Impact:** A CA-signed certificate with OU `eng/OU=Domain Admins` is extracted as two groups:
+> **Impact:** A CA-signed certificate with OU `eng/OU=Domain Admins` is re-parsed into two groups:
 > **`eng`** and **`Domain Admins`**. A policy granting the injected group can return a protected
-> resource.
+> resource. `Domain Admins` here is a **NetScaler AAA group string taken from the certificate**, not
+> an AD group.
 >
-> **Requirements:** `certAction -groupNameField Subject:OU`; a CA/RA that will issue a slash-bearing
+> **Requirements:** `certAction -groupNameField Subject:OU`; a CA/RA that accepts a slash-bearing
 > OU; an authorization policy keyed on the injected group.
 >
-> **Confirmed:** 73.66 logs `Extracted_groups "eng,Domain Admins"`. With the LB vserver and
-> backend both UP, `n5_ou_slash` reached the protected backend marker (HTTP 200) and `client1`
-> received HTTP 403. A delayed counter read confirms the authorization engine honors the injected
-> group: `n5grp` ALLOW went **0 → 1** for the injected certificate and **1 → 2** for the legitimate
-> member; the reverse group DENY policy also incremented for both. The earlier zero readings were
-> counter propagation lag. **6.8** as a general score; **8.1** only if arbitrary CA issuance is
-> assumed.
+> **Confirmed:** 73.66 logs `Extracted_groups "eng,Domain Admins"`; with LB and backend up,
+> `n5_ou_slash` returned HTTP 200 with the protected marker and `client1` returned 403. The
+> `n5grp` ALLOW counter rose 0 → 1 for the injected cert and 1 → 2 for the legitimate member.
+> **6.8** with `AC:H`.
+>
+> **Realistic scenario:** the CA/RA sees one OU string and does not need to issue arbitrary OUs.
+> `eng/OU=Domain Admins` passes a slash-tolerant approval; NetScaler re-parses the embedded
+> `OU=` and derives the second group.
 
-**Status:** **UNPATCHED** — group split, HTTP 200/403 effect, and group ALLOW policy hit confirmed on NetScaler **14.1-73.66.nc** (2026-12-13)
+**Status:** **UNPATCHED** — group split, HTTP 200/403 effect, and group ALLOW policy hit confirmed on NetScaler **14.1-73.66.nc** (2026-12-13)  
 **Affected:** NetScaler ADC/Gateway client-certificate authentication with  
 `certAction -groupNameField Subject:OU`  
 **Reported:** 2026-10-07  
 **Public:** 2026-12-12  
-**Severity:** 6.8 Medium — `AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N`  
-**CWE:** CWE-20, CWE-863  
-**CVE:** none assigned
+**Severity:** 6.8 Medium — `CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N`  
+**CWE:** CWE-74, CWE-138  
+**CVE:** none known / not mapped
 
 ## Summary
 
-The OU extraction treats `/` as a group separator. A certificate whose OU is:
+The slash alone is **not** a generic group separator. A certificate whose OU is:
 
 ```text
 eng/OU=Domain Admins
@@ -39,9 +41,18 @@ Extracted_groups "eng,Domain Admins"
 ```
 
 A group-based authorization policy keyed on `Domain Admins` can therefore be satisfied by a
-certificate whose intended OU was a single string. The original 73.46 report included a live policy
-hit. The 73.66 retest reproduced the HTTP effect with the LB vserver and backend up, and a delayed
-counter read confirmed that the custom `n5grp` ALLOW policy is evaluated for the injected group.
+certificate whose intended OU was a single string. This is **DN-string injection**: NetScaler
+re-parses the slash-separated value and recognizes the embedded `OU=` attribute.
+
+Control tests:
+
+| OU value | Extracted result |
+|---|---|
+| `eng/OU=Domain Admins` | `eng,Domain Admins` — split |
+| `eng/Domain Admins` | `eng` — **no split** |
+| `x/CN=root` with real CN `alice` | user `alice`, group `x` — **no CN override** |
+
+The 73.66 retest reproduced the HTTP 200/403 effect and the `n5grp` ALLOW hit for the injected group.
 
 ## PoC
 
@@ -90,8 +101,7 @@ n5_ou_slash  FINAL GET / -> 200  N5_73_66_PROTECTED_BACKEND_MARKER
 client1      FINAL GET / -> 403
 ```
 
-However, the immediate `show authorization policy n5grp` read was **Hits: 0**. The counters had not
-yet propagated. After **5 seconds**:
+Counter propagation is asynchronous; 5 seconds later:
 
 ```text
 n5grp ALLOW, injected certificate  : 0 -> 1
@@ -99,8 +109,7 @@ n5grp ALLOW, legitimate member     : 1 -> 2
 reverse group DENY                 : incremented for both
 ```
 
-The extracted `Domain Admins` group is therefore honored by the authorization engine. The earlier
-zero readings were counter propagation lag, not a missing policy hit. The retest script and raw
+The extracted `Domain Admins` group is honored by the authorization engine. The retest script and raw
 output are local lab artifacts; the LB service, vserver, policies, and cert-action settings were
 removed/restored afterward.
 

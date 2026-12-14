@@ -8,6 +8,10 @@
 output/
 captures/
 tmp/
+work/
+poc/nc2_*
+poc/int_no_bc*
+poc/leaf_no_bc*
 *.zip
 *.7z
 *.tar.gz

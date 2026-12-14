@@ -1,6 +1,6 @@
 # NS-2026-N2 — one-byte username length → truncation
 
-**Fixed in:** NetScaler ADC **14.1-73.66.nc** (2026-12-09)  
+**Fixed in:** NetScaler ADC **14.1-73.64.nc**; verified on **14.1-73.66.nc** (2026-12-09)  
 **Earlier build:** 14.1-73.46.nc and earlier  
 **Severity:** 6.8 Medium (conditional on CA enrolment policy)  
 **Component:** `nsppe` client-certificate SAN username extraction (`certAction`)

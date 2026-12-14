@@ -5,27 +5,30 @@
 > **HTTP 200** without a client certificate. Against Citrix Gateway, the TLS client-cert step was
 > skipped but AAA still redirected to logon.
 >
-> **Requirements:** `sessionTicket ENABLED` and a **shared ticket key** between the lenient and
-> mandatory vservers. The default 73.66 profile has session tickets **DISABLED**.
+> **Requirements:** `sessionTicket ENABLED` and either a **shared ticket key** between the lenient
+> and mandatory vservers, or a ticket obtained before the same profile was hardened. The default
+> 73.66 profile has session tickets **DISABLED**.
 >
-> **Confirmed:** cross-profile and pre-hardening single-profile tickets reached the backend; **7.4**.
+> **Confirmed:** cross-profile and pre-hardening single-profile tickets reached the backend; **7.4**
+> is the conditional ceiling. N4b's practical exposure is narrower (~5.3).
 
-**Status:** **UNPATCHED** as of NetScaler **14.1-73.66.nc**; requires session tickets enabled on a shared ticket key  
+**Status:** **UNPATCHED** as of NetScaler **14.1-73.66.nc**; requires session tickets enabled on a shared ticket key, or a pre-hardening ticket  
 **Affected:** NetScaler ADC/Gateway SSL vservers with session tickets enabled and a shared
-`sessionTicketKeyData` (or the default profile), where one vserver allows clients without a certificate
-and another requires `clientCert Mandatory`  
+`sessionTicketKeyData` (or the default profile, **if session tickets were enabled on it**), where one
+vserver allows clients without a certificate and another requires `clientCert Mandatory`  
 **Reported:** 2026-10-07  
 **Public:** 2026-12-12  
-**Severity:** 7.4 High — `AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N`  
+**Severity:** 7.4 High — `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N`  
 **CWE:** CWE-287, CWE-295  
-**CVE:** none assigned
+**CVE:** none known / not mapped
 
 ## Summary
 
 NetScaler scopes the TLS session-ticket key to the **SSL profile**, not to the vserver's client-auth
-policy. If two vservers share the same ticket key — either through the same default profile or through
-two profiles configured with identical `sessionTicketKeyData` — a ticket issued by a vserver **without**
-client authentication can be resumed on a vserver that requires `Client Cert Required: Mandatory`.
+policy. If two vservers share the same ticket key — through two custom profiles with identical
+`sessionTicketKeyData`, or through the default profile **if session tickets were enabled on it** — a
+ticket issued by a vserver **without** client authentication can be resumed on a vserver that
+requires `Client Cert Required: Mandatory`.
 
 The resumed TLS handshake does not send a `CertificateRequest` or a client certificate. The target
 vserver accepts the resumed session and the request reaches the backend.
@@ -42,8 +45,12 @@ It is a configuration-dependent mTLS bypass.
 
 A single custom SSL profile normally carries one client-auth policy, so the practical case is:
 
-- the **default SSL profile** with per-vserver `clientAuth` differences, or
+- the **default SSL profile**, **if session tickets were enabled on it**, with per-vserver
+  `clientAuth` differences, or
 - **two profiles with identical `sessionTicketKeyData`** and different client-auth settings.
+
+The default profile case has **not** been demonstrated; the lab showed the two-profile shared-key
+case and the N4b pre-hardening case.
 
 ## PoC
 
@@ -149,12 +156,21 @@ A second variant does not require two profiles with the same key:
 5. The **old ticket still resumes**:
    ```text
    CONNECTED
+   Protocol : TLSv1.2
    Reused, SSLv3, Cipher is AES256-SHA
    Session-ID: 6B31A5F9...
    ```
 
-The ticket remains usable for its configured lifetime (300 seconds in this lab). This is the same
-7.4 issue: the hardening change does not invalidate already-issued tickets.
+`SSLv3` in `Reused, SSLv3` is the cipher's minimum protocol label printed by `s_client`, not the
+negotiated protocol; the session is TLS 1.2.
+
+The ticket remains usable for its configured lifetime (300 seconds in this lab). N4b does **not**
+carry the full 7.4 unconditionally: it shares N4's impact vector but requires a pre-hardening ticket,
+so its practical exposure is about **5.3**. It is not separately scored.
+
+**Open question:** if a resumed session receives a fresh `NewSessionTicket`, the attacker may be able
+to keep resuming indefinitely. That was **not tested**; the lab evidence covers one 300-second
+ticket only.
 
 The profile was restored to `Client Auth: DISABLED` after the test.
 
@@ -166,6 +182,8 @@ The profile was restored to `Client Auth: DISABLED` after the test.
   still redirected to `/logon/LogonPoint/tmindex.html`; no authenticated Gateway session was created
   in the lab test.
 - **Default 73.66:** session tickets are disabled, so the default configuration is not affected.
+- **TLS 1.3:** not tested; the lab profiles had `tls13 DISABLED`, and all resumption evidence is
+  TLS 1.2.
 - **HA:** HA does not automatically enable session tickets; the setting must be enabled administratively.
 
 ## Remediation

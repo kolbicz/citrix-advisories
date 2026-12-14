@@ -1,6 +1,6 @@
 # NS-2026-P1 — `techsupport -description` argument injection
 
-**Fixed in:** NetScaler ADC **14.1-73.66.nc** (2026-12-09)  
+**Fixed in:** NetScaler ADC **14.1-73.64.nc**; verified on **14.1-73.66.nc** (2026-12-09)  
 **Earlier build:** 14.1-73.46.nc and earlier  
 **Severity:** 5.4 Medium (authenticated management user)  
 **Component:** `show techsupport -upload` → `/netscaler/showtechsupport.pl` → root `collector_upload.pl`

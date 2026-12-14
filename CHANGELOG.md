@@ -6,6 +6,11 @@
 - Restored the fixed `NS-2026-P1` techsupport advisory; the below-6 cleanup applies only to unpatched advisories.
 - Updated `NS-2026-N5`: delayed counter read (5 s) confirms the injected group hits the ALLOW policy; removed the earlier zero-hit caveat.
 - Updated `NS-2026-BC`: explicit `CA:FALSE` + `keyCertSign` control is rejected; only the missing-extension fallback is accepted. Added the MS02-050 / CVE-2002-0862 precedent.
+- Tightened the threat models on F3/F6/N5 and removed the 8.1 alternatives; F3/N5 are now framed as DN-string injection (CWE-74/CWE-138), F6 as null-prefix (CWE-158).
+- N5 controls: `eng/OU=Domain Admins` splits, `eng/Domain Admins` does not, and `x/CN=root` does not override a real CN.
+- N4: clarified the default-profile precondition, noted TLS 1.3 was untested, and recorded that N4b inherits 7.4 only as a conditional ceiling (practical ~5.3); NewSessionTicket renewal remains untested.
+- Corrected fixed-build references to **14.1-73.64** (verified on 73.66) in N1/N2/P1 and the vendor page.
+- Fixed F7/BC PoC commands/setup, generated-file ignores, CVE wording, and CVSS prefixes.
 - Added medium unpatched client-certificate advisories:
   - `NS-2026-F7` X.509 name constraints not enforced
   - `NS-2026-BC` missing `basicConstraints` intermediate accepted

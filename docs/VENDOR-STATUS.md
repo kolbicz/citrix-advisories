@@ -15,7 +15,7 @@ What **is** supported by the public record:
 
 We therefore use the precise statement above, not “no CVE exists.”
 
-## NetScaler 73.66 bulletin
+## NetScaler December bulletin (fixed 14.1-73.64; verified 73.66)
 
 Citrix published **CTX697390** on **2026-12-10**, fixing NetScaler ADC/Gateway/SVM before
 **14.1-73.64**, **13.1-64.43**, and the corresponding FIPS/NDcPP builds.
