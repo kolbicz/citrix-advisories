@@ -3,6 +3,7 @@
 ## 1.0.2 — 2026-12-13
 
 - Removed the downgraded `NS-2026-F2` anonymous-fail-open advisory from the public repo.
+- Restored the fixed `NS-2026-P1` techsupport advisory; the below-6 cleanup applies only to unpatched advisories.
 - Added medium unpatched client-certificate advisories:
   - `NS-2026-F7` X.509 name constraints not enforced
   - `NS-2026-BC` missing `basicConstraints` intermediate accepted
@@ -24,6 +25,7 @@
 - Added fixed NetScaler advisories:
   - `NS-2026-N1` SAN-UPN overflow / PE crash
   - `NS-2026-N2` username-length truncation
+  - `NS-2026-P1` techsupport argument injection
 - Added `CWA-2026-UP1` Workspace App updater plugin-ID argument injection (fixed 26.10.0.25),
   plus a read-only fix verifier. Unfixed Workspace App findings are not published.
 - Added the actual `poc/cwa-updater-disable` injector + `MessageType 12` PoC. It exercises the
