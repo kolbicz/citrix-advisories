@@ -14,7 +14,7 @@
   - `NS-2026-F3` `/` in CN truncates username
   - `NS-2026-F6` NUL in SAN UPN truncates username
   - `NS-2026-N5` `/` in OU injects a group
-  - `NS-2026-N4` shared session-ticket key bypasses `clientCert Mandatory`
+  - `NS-2026-N4` shared session-ticket key bypasses `clientCert Mandatory` (N4a cross-profile, N4b pre-hardening ticket)
 - Added the matching F3/F6/N5 lab certificates and linked the cert-auth PoC.
 - Removed the Low-rated `CWA-2026-PS1` pipe-squatting advisory from the public repo.
 

@@ -130,6 +130,34 @@ Session Ticket: DISABLED
 
 so this remains configuration-dependent.
 
+## N4b — pre-hardening single-profile ticket
+
+A second variant does not require two profiles with the same key:
+
+1. Start with `certlab_saml` (`192.168.2.153`) using `n4_lenient`:
+   ```text
+   Session Ticket: ENABLED
+   Client Auth: DISABLED
+   ```
+2. Obtain a certless TLS 1.2 ticket.
+3. Set the same profile to:
+   ```text
+   Client Auth: ENABLED
+   Client Cert Required: Mandatory
+   ```
+4. A fresh certless handshake now fails.
+5. The **old ticket still resumes**:
+   ```text
+   CONNECTED
+   Reused, SSLv3, Cipher is AES256-SHA
+   Session-ID: 6B31A5F9...
+   ```
+
+The ticket remains usable for its configured lifetime (300 seconds in this lab). This is the same
+7.4 issue: the hardening change does not invalidate already-issued tickets.
+
+The profile was restored to `Client Auth: DISABLED` after the test.
+
 ## Scope
 
 - **Published SSL web vserver:** confirmed — the backend returned `HTTP/1.0 200 OK` with no client
