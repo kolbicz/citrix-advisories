@@ -22,7 +22,7 @@ These still reproduce on **14.1-73.66.nc** and have **no fixed build**:
 | `NS-2026-N4` | TLS session-ticket resumption bypasses `clientCert Mandatory` | **UNPATCHED**; cross-profile shared key or pre-hardening ticket | 7.4 | [advisory](advisories/ns-n4-ticket-resume/README.md) |
 | `NS-2026-F3` | `/` in CN truncates the authenticated username | **UNPATCHED**; root/admin binding confirmed | 6.8 | [advisory](advisories/ns-f3-cn-slash/README.md) |
 | `NS-2026-F6` | NUL in SAN UPN truncates the authenticated username | **UNPATCHED**; root binding confirmed | 6.8 | [advisory](advisories/ns-f6-san-nul/README.md) |
-| `NS-2026-N5` | `/` in OU injects an additional group | **UNPATCHED**; group split and policy effect confirmed | 6.8 | [advisory](advisories/ns-n5-ou-slash/README.md) |
+| `NS-2026-N5` | `/` in OU injects an additional group | **UNPATCHED**; group split and HTTP 200/403 effect confirmed; custom policy counter caveat | 6.8 | [advisory](advisories/ns-n5-ou-slash/README.md) |
 | `NS-2026-F7` | X.509 name constraints not enforced | **UNPATCHED**; constrained-PKI leaves accepted | 6.8 | [advisory](advisories/ns-f7-name-constraints/README.md) |
 | `NS-2026-BC` | Missing `basicConstraints` intermediate accepted | **UNPATCHED**; leaf signed as `root` accepted | 6.8 | [advisory](advisories/ns-bc-missing-basicconstraints/README.md) |
 
