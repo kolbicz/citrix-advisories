@@ -6,7 +6,7 @@
 - Added medium unpatched client-certificate advisories:
   - `NS-2026-F7` X.509 name constraints not enforced
   - `NS-2026-BC` missing `basicConstraints` intermediate accepted
-- Added the F7/BC/EM1/LD1/F5 PoC scripts.
+- Added the F7/BC PoC scripts.
 
 ## 1.0.1 — 2026-12-12
 
