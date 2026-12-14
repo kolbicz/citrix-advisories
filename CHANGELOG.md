@@ -5,6 +5,7 @@
 - Removed the downgraded `NS-2026-F2` anonymous-fail-open advisory from the public repo.
 - Restored the fixed `NS-2026-P1` techsupport advisory; the below-6 cleanup applies only to unpatched advisories.
 - Updated `NS-2026-N5`: delayed counter read (5 s) confirms the injected group hits the ALLOW policy; removed the earlier zero-hit caveat.
+- Updated `NS-2026-BC`: explicit `CA:FALSE` + `keyCertSign` control is rejected; only the missing-extension fallback is accepted. Added the MS02-050 / CVE-2002-0862 precedent.
 - Added medium unpatched client-certificate advisories:
   - `NS-2026-F7` X.509 name constraints not enforced
   - `NS-2026-BC` missing `basicConstraints` intermediate accepted
