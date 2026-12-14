@@ -5,7 +5,7 @@
 `SubjectAltName:PrincipalName`, where the client certificate has no extractable username  
 **Reported:** 2026-10-07  
 **Public:** 2026-12-13  
-**Severity:** 6.8 Medium — `AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N`  
+**Severity:** 4.3 Medium — `AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N`  
 **CWE:** CWE-636, CWE-287  
 **CVE:** none assigned
 

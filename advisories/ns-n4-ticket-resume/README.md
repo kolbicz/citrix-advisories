@@ -6,7 +6,7 @@
 and another requires `clientCert Mandatory`  
 **Reported:** 2026-10-07  
 **Public:** 2026-12-12  
-**Severity:** 6.5 Medium — `AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N`  
+**Severity:** 7.4 High — `AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N`  
 **CWE:** CWE-287, CWE-295  
 **CVE:** none assigned
 
