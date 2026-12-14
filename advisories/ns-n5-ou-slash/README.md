@@ -9,12 +9,13 @@
 >
 > **Confirmed:** 73.66 logs `Extracted_groups "eng,Domain Admins"`. With the LB vserver and
 > backend both UP, `n5_ou_slash` reached the protected backend marker (HTTP 200) and `client1`
-> received HTTP 403. **Caveat:** the custom `n5grp` policy counter stayed at 0; the denial is logged
-> as the built-in `SETTMSESSPARAMS_ADV_POL`. The group-dependent HTTP effect is demonstrated, but the
-> custom-policy hit itself is not independently confirmed. **6.8** as a general score; **8.1** only
-> if arbitrary CA issuance is assumed.
+> received HTTP 403. A delayed counter read confirms the authorization engine honors the injected
+> group: `n5grp` ALLOW went **0 → 1** for the injected certificate and **1 → 2** for the legitimate
+> member; the reverse group DENY policy also incremented for both. The earlier zero readings were
+> counter propagation lag. **6.8** as a general score; **8.1** only if arbitrary CA issuance is
+> assumed.
 
-**Status:** **UNPATCHED** — group split confirmed; HTTP 200/403 effect confirmed on NetScaler **14.1-73.66.nc** (2026-12-13); custom `n5grp` counter did not increment
+**Status:** **UNPATCHED** — group split, HTTP 200/403 effect, and group ALLOW policy hit confirmed on NetScaler **14.1-73.66.nc** (2026-12-13)
 **Affected:** NetScaler ADC/Gateway client-certificate authentication with  
 `certAction -groupNameField Subject:OU`  
 **Reported:** 2026-10-07  
@@ -39,9 +40,8 @@ Extracted_groups "eng,Domain Admins"
 
 A group-based authorization policy keyed on `Domain Admins` can therefore be satisfied by a
 certificate whose intended OU was a single string. The original 73.46 report included a live policy
-hit. The 73.66 retest reproduced the HTTP effect with the LB vserver and backend up, but the custom
-`n5grp` policy itself did not increment; the denial is attributed to the built-in
-`SETTMSESSPARAMS_ADV_POL`.
+hit. The 73.66 retest reproduced the HTTP effect with the LB vserver and backend up, and a delayed
+counter read confirmed that the custom `n5grp` ALLOW policy is evaluated for the injected group.
 
 ## PoC
 
@@ -90,16 +90,19 @@ n5_ou_slash  FINAL GET / -> 200  N5_73_66_PROTECTED_BACKEND_MARKER
 client1      FINAL GET / -> 403
 ```
 
-However, `show authorization policy n5grp` stayed at **Hits: 0** for both requests, and the 403 is
-logged as:
+However, the immediate `show authorization policy n5grp` read was **Hits: 0**. The counters had not
+yet propagated. After **5 seconds**:
 
 ```text
-HTTP_RESOURCEACCESS_DENIED ... Denied_by_policy "SETTMSESSPARAMS_ADV_POL"
+n5grp ALLOW, injected certificate  : 0 -> 1
+n5grp ALLOW, legitimate member     : 1 -> 2
+reverse group DENY                 : incremented for both
 ```
 
-So the group-dependent HTTP 200/403 effect is confirmed, but the custom `n5grp` hit is **not**
-independently demonstrated. The retest script and raw output are local lab artifacts; the LB service,
-vserver, policies, and cert-action settings were removed/restored afterward.
+The extracted `Domain Admins` group is therefore honored by the authorization engine. The earlier
+zero readings were counter propagation lag, not a missing policy hit. The retest script and raw
+output are local lab artifacts; the LB service, vserver, policies, and cert-action settings were
+removed/restored afterward.
 
 ## Remediation
 
